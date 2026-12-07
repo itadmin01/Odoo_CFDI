@@ -262,7 +262,7 @@ class AccountMove(models.Model):
             'informacion': {
                 'cfdi': '4.0',
                 'sistema': 'odoo20',
-                'version': '5',
+                'version': '6',
                 'api_key': self.company_id.proveedor_timbrado,
                 'modo_prueba': self.company_id.modo_prueba,
             },

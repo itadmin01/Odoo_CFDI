@@ -696,8 +696,8 @@ class AccountPayment(models.Model):
 
                 'informacion': {
                     'cfdi': '4.0',
-                    'sistema': 'odoo19',
-                    'version': '2',
+                    'sistema': 'odoo20',
+                    'version': '6',
                     'api_key': self.company_id.proveedor_timbrado,
                     'modo_prueba': self.company_id.modo_prueba,
                 },
@@ -1139,7 +1139,7 @@ class FacturasPago(models.Model):
     @api.depends('imp_saldo_ant', 'imp_pagado')
     def _compute_insoluto(self):
         for rec in self:
-            rec.imp_saldo_insoluto = rec.imp_saldo_ant - rec.imp_pagado
+            rec.imp_saldo_insoluto = round(rec.imp_saldo_ant - rec.imp_pagado, 2)
 
     @api.onchange('facturas_id')
     def _compute_saldo_ant(self):
