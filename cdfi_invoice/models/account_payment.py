@@ -712,7 +712,7 @@ class AccountPayment(models.Model):
                 'informacion': {
                     'cfdi': '4.0',
                     'sistema': 'odoo19',
-                    'version': '20',
+                    'version': '21',
                     'api_key': self.company_id.proveedor_timbrado,
                     'modo_prueba': self.company_id.modo_prueba,
                 },
@@ -896,15 +896,10 @@ class AccountPayment(models.Model):
             ('name', '=', self.name.replace('.', '').replace('/', '_') + '.xml')]
         xml_file = self.env['ir.attachment'].search(domain, limit=1)
         if xml_file:
-            _logger.info('attach02')
-            _logger.info('pay_mail08')
             attachments.append((self.name.replace('.', '').replace('/', '_') + '.xml', xml_file.datas))
 
-        _logger.info('send_mail01')
         template = self.env.ref('cdfi_invoice.email_template_payment', False)
-        _logger.info('send_mail02')
         compose_form = self.env.ref('mail.email_compose_message_wizard_form', False)
-        _logger.info('send_mail03')
         ctx = dict()
         ctx.update({
             'default_model': 'account.payment',
@@ -914,7 +909,6 @@ class AccountPayment(models.Model):
             'default_composition_mode': 'comment',
             #        'default_attachment_ids': attachments,
         })
-        _logger.info('send_mail04')
         return {
             'name': _('Compose Email'),
             'type': 'ir.actions.act_window',
@@ -925,7 +919,6 @@ class AccountPayment(models.Model):
             'view_id': compose_form.id,
             'target': 'new',
             'context': ctx,
-
         }
 
     def action_cfdi_cancel(self):
@@ -1147,7 +1140,6 @@ class AccountPaymentTerm(models.Model):
             else:
                 record.company_cfdi = True
 
-
 class FacturasPago(models.Model):
     _name = "facturas.pago"
     _description = 'Facturas ligadas a pago'
@@ -1163,7 +1155,7 @@ class FacturasPago(models.Model):
     @api.depends('imp_saldo_ant', 'imp_pagado')
     def _compute_insoluto(self):
         for rec in self:
-            rec.imp_saldo_insoluto = rec.imp_saldo_ant - rec.imp_pagado
+            rec.imp_saldo_insoluto = round(rec.imp_saldo_ant - rec.imp_pagado, 2)
 
     @api.onchange('facturas_id')
     def _compute_saldo_ant(self):
