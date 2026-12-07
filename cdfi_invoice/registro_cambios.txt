@@ -1,3 +1,6 @@
+v18.35
+-Redondear a dos decimales saldo insoluto manual
+
 v18.34
 -Limitar busqueda de los XML de pagos a un solo documento
 
