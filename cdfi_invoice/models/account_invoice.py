@@ -220,6 +220,7 @@ class AccountMove(models.Model):
         date_from = local_dt_from.strftime("%Y-%m-%dT%H:%M:%S")
         if not self.fecha_factura:
             self.fecha_factura = datetime.datetime.now()
+            self.env.cr.commit()
 
         if self.currency_id.name.upper() == 'MXN':
             tipocambio = 1
@@ -262,7 +263,7 @@ class AccountMove(models.Model):
             'informacion': {
                 'cfdi': '4.0',
                 'sistema': 'odoo19',
-                'version': '21',
+                'version': '22',
                 'api_key': self.company_id.proveedor_timbrado,
                 'modo_prueba': self.company_id.modo_prueba,
             },
