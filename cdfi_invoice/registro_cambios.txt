@@ -1,3 +1,6 @@
+v16.52
+-Grabar la fecha de la factura ante algún error
+
 v16.51
 -Redondear a dos decimales saldo insoluto manual
 
