@@ -577,6 +577,7 @@ class AccountPayment(models.Model):
         date_cfdi = local_dt_from2.strftime("%Y-%m-%dT%H:%M:%S")
         if not self.date_payment:
             self.date_payment = datetime.now()
+            self.env.cr.commit()
 
         self.check_cfdi_values()
 
@@ -712,7 +713,7 @@ class AccountPayment(models.Model):
                 'informacion': {
                     'cfdi': '4.0',
                     'sistema': 'odoo18',
-                    'version': '35',
+                    'version': '36',
                     'api_key': self.company_id.proveedor_timbrado,
                     'modo_prueba': self.company_id.modo_prueba,
                 },
